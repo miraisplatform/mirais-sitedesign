@@ -1059,8 +1059,9 @@ function privacyPage(){
 /* views */
 function home(){
   const all=done().sort(byDate);
-  const pick=all.filter(a=>a.cover).slice(0,6);
-  const list=all.filter(a=>filter==="all"||a.genre===filter).slice(0,9);
+  const top=all.filter(a=>!a.hideHome);
+  const pick=top.filter(a=>a.cover).slice(0,6);
+  const list=top.filter(a=>filter==="all"||a.genre===filter).slice(0,9);
   const usedGenres=[...new Set(all.map(a=>a.genre))];
   app.innerHTML=`
   <section class="hero">
