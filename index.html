@@ -467,6 +467,32 @@ footer .logo{font-family:var(--f-logo);font-size:34px;line-height:1}
 .cf legend{font-weight:700;font-size:14px;padding:0;margin-bottom:6px}
 @media (max-width:820px){.kr-hero{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.kr-hero h1{font-size:32px}}
+/* コミュニケーション教室 お知らせ */
+.cm-hero{margin-top:-80px;padding:120px clamp(16px,6vw,96px) 56px;background:var(--hero);color:var(--white);border-bottom:1px solid var(--ink)}
+.cm-hero .in{max-width:880px}
+.cm-hero .org{display:inline-block;background:var(--ink);color:var(--white);border-radius:999px;padding:4px 16px;font-size:13px;font-weight:700;letter-spacing:.06em}
+.cm-hero h1{font-family:var(--f-jp);font-weight:900;font-size:clamp(28px,5vw,54px);line-height:1.35;margin:18px 0 22px}
+.cm-hero h1 .nb{display:inline-block}
+.cm-hero h1 .mk{color:var(--pill)}
+.cm-hero .lead{font-size:clamp(16px,1.9vw,18px);font-weight:700;line-height:1.9;margin:0}
+.cm-body{background:var(--white);border-bottom:1px solid var(--ink)}
+.cm-body .in{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+.cm-sec{padding:40px 0 8px}
+.cm-sec h2{margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--ink);font-weight:900;font-size:clamp(19px,2.6vw,24px);line-height:1.5}
+.cm-sec p{margin:0 0 14px;line-height:1.9}
+.cm-sec ul{list-style:none;margin:0;padding:0}
+.cm-sec li{padding:12px 0 12px 22px;border-bottom:1px dashed var(--ink);line-height:1.8;position:relative}
+.cm-sec li::before{content:"";position:absolute;left:2px;top:1.25em;width:9px;height:9px;border-radius:50%;background:var(--hero)}
+.cm-sec dl{margin:0}
+.cm-sec dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px dashed var(--ink)}
+.cm-sec dl div:last-child{border-bottom:1px solid var(--ink)}
+.cm-sec dt{font-weight:900}
+.cm-sec dd{margin:0;line-height:1.8}
+.cm-sec dd small{display:block;color:var(--muted);font-size:14px}
+.cm-apply{background:var(--ground);border:1px solid var(--ink);padding:28px 24px}
+.cm-apply .now{display:inline-block;background:var(--pill);border:1px solid var(--ink);padding:2px 12px;font-weight:900;font-size:clamp(17px,2.4vw,20px);margin:0 0 12px}
+.cm-apply .go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;margin-top:6px;border-radius:999px;background:var(--pill);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:900;font-size:16px}
+@media (max-width:520px){.cm-sec dl div{grid-template-columns:minmax(0,1fr);gap:2px}.cm-apply .go{display:flex;width:100%}}
 
 /* メンバー募集：TOPの画像バナー（枠で囲った横長の1枚。スマホでも横長のまま） */
 .mb-wrap{padding:28px 16px;background:var(--ground)}
@@ -597,6 +623,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmt=d=>d?d.replace(/-/g,"."):"";
 const isJp=s=>/[^\x00-\x7F]/.test(s);
 const NEWS=[
+  {d:"2026.12.14",t:"CLASS",ti:"コミュニケーション教室 開催のお知らせ（1月16日）",c:"若者コミュニティ",u:"#communication-class"},
   {d:"2026.10.28",t:"RECRUIT",ti:"学生メンバー募集中！動画編集・学習サポート・メディア運営",c:"MIRAIS",u:"#member"},
   {d:"2026.10.24",t:"CLASS",ti:"無料の韓国語講座「韓流Meet up！」参加者募集中！",c:"韓流Meet up！",u:"#feature-korean"},
   {d:"2026.09.02",t:"EVENT",ti:"9月のミライワークショップ開催",c:"結・しぶや",u:"#shukatsuev"},
@@ -910,6 +937,38 @@ function koreanPage(){
   app.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:"smooth"})});
 }
 
+/* コミュニケーション教室 お知らせ */
+const CM_FORM="https://docs.google.com/forms/d/e/1FAIpQLSeteX-pkr0c6FPtCf3oQNtj9MtpKVTy8c5wHfhoUr15U2YAEQ/viewform";
+function commPage(){
+  const forms=["声を出す場面は、全員で一緒にします","台本を読む練習は、ペアで同時に読みます。人前で発表することはありません","アイスブレイクに、言葉を使わない演劇のゲームを用意しています"];
+  const outline=[["日時","2027年1月16日（土）13:30〜15:00（90分）",""],["場所","地域交流センター代々木　文化ふれあい広場","〒151-0053 渋谷区代々木3-51-8"],["参加費","無料",""],["定員","10名（予約制・先着順）",""],["対象","10代後半〜20代の学生",""]];
+  app.innerHTML=`
+  <header class="cm-hero"><div class="in">
+    <span class="org">MIRAIS 若者コミュニティ</span>
+    <h1><span class="nb mk">コミュニケーション教室</span><br><span class="nb">開催のお知らせ</span><span class="nb">（1月16日）</span></h1>
+    <p class="lead">MIRAISの若者コミュニティでは、生きづらさを抱えた人や、人前で話すことに苦手意識のある若者のための、コミュニケーション教室を開きます。1月16日に、そのお試し回を開催します。</p>
+  </div></header>
+  <div class="cm-body"><div class="in">
+    <section class="cm-sec"><h2>どんな教室か</h2>
+      <p>演劇を使った教室です。短い会話劇を見て、読んで、演じてみる中で、面接の自己紹介の「型」を練習します。</p>
+      <p>教えるのは「上手い話し方」ではなく、場面ごとの決まった言い方の型です。型を知っていると、考え込まずに済みます。</p>
+    </section>
+    <section class="cm-sec"><h2>人前で話すのが苦手な人のための形にしています</h2>
+      <ul>${forms.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    </section>
+    <section class="cm-sec"><h2>開催概要</h2>
+      <dl>${outline.map(([k,v,n])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}${n?`<small>${esc(n)}</small>`:""}</dd></div>`).join("")}</dl>
+    </section>
+    <section class="cm-sec" id="comm-apply"><h2>お申し込み</h2>
+      <div class="cm-apply">
+        <p class="now">申込受付中です</p>
+        <p>下のボタンから、申込フォームを開いてお申し込みください。</p>
+        <a class="go" href="${CM_FORM}" target="_blank" rel="noopener">申込フォームを開く</a>
+      </div>
+    </section>
+  </div></div>`;
+}
+
 /* メンバー募集 */
 function memberBanner(){
   return `<div class="mb-wrap"><a class="mb-banner" href="#member" aria-label="学生メンバー募集の詳細を見る">
@@ -1173,6 +1232,7 @@ function route(){
   else if(h==="privacy") privacyPage();
   else if(h==="feature-soudan"||h==="soudan") soudanPage();
   else if(h==="feature-korean"||h==="korean") koreanPage();
+  else if(h==="communication-class") commPage();
   else if(h==="feature-miraiscircle"||h==="circle") circlePage();
   else if((m=h.match(/^feature-(.+)$/))&&D.features[m[1]]) featurePage(m[1]);
   else if((m=h.match(/^tag-(.+)$/))&&D.tags[m[1]]) listPage("tag",m[1]);
