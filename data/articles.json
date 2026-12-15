@@ -204,26 +204,6 @@
  },
  "articles": [
   {
-   "slug": "communication-class",
-   "status": "done",
-   "feature": "miraiscircle",
-   "genre": "notice",
-   "tags": [
-    "communication"
-   ],
-   "title": "コミュニケーション教室 開催のお知らせ（1月16日）",
-   "date": "2026-12-14",
-   "writer": "MIRAIS 若者コミュニティ",
-   "oldUrl": "",
-   "note": "",
-   "cover": {
-    "src": "images/communication-class-2027-01.png",
-    "alt": "コミュニケーション教室 1月16日（土）13:30〜15:00 参加無料・定員10名"
-   },
-   "body": [],
-   "hasVideo": false
-  },
-  {
    "slug": "shukatsuev",
    "status": "done",
    "feature": "miraiscircle",
