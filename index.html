@@ -623,6 +623,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmt=d=>d?d.replace(/-/g,"."):"";
 const isJp=s=>/[^\x00-\x7F]/.test(s);
 const NEWS=[
+  {d:"2026.12.14",t:"CLASS",ti:"コミュニケーション教室 開催のお知らせ（1月16日）",c:"若者コミュニティ",u:"#communication-class"},
   {d:"2026.10.28",t:"RECRUIT",ti:"学生メンバー募集中！動画編集・学習サポート・メディア運営",c:"MIRAIS",u:"#member"},
   {d:"2026.10.24",t:"CLASS",ti:"無料の韓国語講座「韓流Meet up！」参加者募集中！",c:"韓流Meet up！",u:"#feature-korean"},
   {d:"2026.09.02",t:"EVENT",ti:"9月のミライワークショップ開催",c:"結・しぶや",u:"#shukatsuev"},
@@ -1231,6 +1232,7 @@ function route(){
   else if(h==="privacy") privacyPage();
   else if(h==="feature-soudan"||h==="soudan") soudanPage();
   else if(h==="feature-korean"||h==="korean") koreanPage();
+  else if(h==="communication-class") commPage();
   else if(h==="feature-miraiscircle"||h==="circle") circlePage();
   else if((m=h.match(/^feature-(.+)$/))&&D.features[m[1]]) featurePage(m[1]);
   else if((m=h.match(/^tag-(.+)$/))&&D.tags[m[1]]) listPage("tag",m[1]);
