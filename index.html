@@ -495,6 +495,8 @@ footer .logo{font-family:var(--f-logo);font-size:34px;line-height:1}
 .cm-map{border:1px solid var(--ink);width:100%;height:300px;background:var(--ground);overflow:hidden}
 .cm-map iframe{display:block;width:100%;height:300px;border:0}
 @media (min-width:760px){.cm-map,.cm-map iframe{height:380px}}
+.cm-mapnote{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.cm-mapnote a{text-decoration:underline}
 .cm-route{display:inline-flex;align-items:center;min-height:48px;margin:14px 0 6px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:800;font-size:15px}
 .cm-sec h3{margin:24px 0 10px;font-weight:900;font-size:17px}
 .cm-steps{margin:0;padding-left:1.4em}
@@ -968,7 +970,8 @@ function commPage(){
       <dl>${outline.map(([k,v,n])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}${n?`<small>${esc(n)}</small>`:""}</dd></div>`).join("")}</dl>
     </section>
     <section class="cm-sec" id="comm-access"><h2>アクセス</h2>
-      <div class="cm-map"><iframe src="https://www.google.com/maps?q=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%96%87%E5%8C%96%E7%B7%8F%E5%90%88%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%A4%A7%E5%92%8C%E7%94%B0&amp;z=16&amp;output=embed" title="結・しぶや（渋谷区文化総合センター大和田）の地図" width="100%" height="300" style="border:0" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="cm-map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=139.6950%2C35.6530%2C139.7050%2C35.6595&amp;layer=mapnik&amp;marker=35.65547%2C139.69992" title="結・しぶや（渋谷区文化総合センター大和田）の地図" width="100%" height="300" style="border:0"></iframe></div>
+      <p class="cm-mapnote">地図の中のピンが会場です。地図：<a href="https://www.openstreetmap.org/?mlat=35.65547&amp;mlon=139.69992#map=17/35.65547/139.69992" target="_blank" rel="noopener">OpenStreetMap</a></p>
       <a class="cm-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%96%87%E5%8C%96%E7%B7%8F%E5%90%88%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%A4%A7%E5%92%8C%E7%94%B0&amp;travelmode=transit" target="_blank" rel="noopener">Googleマップで行き方を調べる</a>
       <h3>渋谷駅から歩いて約5分</h3>
       <ol class="cm-steps">
