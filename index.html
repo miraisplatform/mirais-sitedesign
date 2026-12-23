@@ -492,8 +492,9 @@ footer .logo{font-family:var(--f-logo);font-size:34px;line-height:1}
 .cm-apply{background:var(--ground);border:1px solid var(--ink);padding:28px 24px}
 .cm-apply .now{display:inline-block;background:var(--pill);border:1px solid var(--ink);padding:2px 12px;font-weight:900;font-size:clamp(17px,2.4vw,20px);margin:0 0 12px}
 .cm-apply .go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;margin-top:6px;border-radius:999px;background:var(--pill);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-weight:900;font-size:16px}
-.cm-map{border:1px solid var(--ink);aspect-ratio:4/3;max-height:360px;width:100%;background:var(--ground)}
-.cm-map iframe{display:block;width:100%;height:100%;border:0}
+.cm-map{border:1px solid var(--ink);width:100%;height:300px;background:var(--ground);overflow:hidden}
+.cm-map iframe{display:block;width:100%;height:300px;border:0}
+@media (min-width:760px){.cm-map,.cm-map iframe{height:380px}}
 .cm-route{display:inline-flex;align-items:center;min-height:48px;margin:14px 0 6px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:800;font-size:15px}
 .cm-sec h3{margin:24px 0 10px;font-weight:900;font-size:17px}
 .cm-steps{margin:0;padding-left:1.4em}
@@ -967,7 +968,7 @@ function commPage(){
       <dl>${outline.map(([k,v,n])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}${n?`<small>${esc(n)}</small>`:""}</dd></div>`).join("")}</dl>
     </section>
     <section class="cm-sec" id="comm-access"><h2>アクセス</h2>
-      <div class="cm-map"><iframe src="https://www.google.com/maps?q=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%96%87%E5%8C%96%E7%B7%8F%E5%90%88%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%A4%A7%E5%92%8C%E7%94%B0&amp;z=16&amp;output=embed" title="結・しぶや（渋谷区文化総合センター大和田）の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="cm-map"><iframe src="https://www.google.com/maps?q=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%96%87%E5%8C%96%E7%B7%8F%E5%90%88%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%A4%A7%E5%92%8C%E7%94%B0&amp;z=16&amp;output=embed" title="結・しぶや（渋谷区文化総合センター大和田）の地図" width="100%" height="300" style="border:0" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <a class="cm-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%96%87%E5%8C%96%E7%B7%8F%E5%90%88%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%A4%A7%E5%92%8C%E7%94%B0&amp;travelmode=transit" target="_blank" rel="noopener">Googleマップで行き方を調べる</a>
       <h3>渋谷駅から歩いて約5分</h3>
       <ol class="cm-steps">
